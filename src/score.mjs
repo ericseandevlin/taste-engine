@@ -247,7 +247,7 @@ async function main() {
     const slugDir = join(board.absDir, 'generated', args.slug);
     shotPath = join(slugDir, 'desktop.png');
     if (!existsSync(shotPath)) {
-      throw new Error(`No desktop.png in ${slugDir} — run: npm run capture -- --slug ${args.slug}`);
+      throw new Error(`No desktop.png in ${slugDir} — run: node scripts/capture.mjs --slug ${args.slug}`);
     }
     meta = readManifest(join(slugDir, 'meta.json'));
     outDir = slugDir;
