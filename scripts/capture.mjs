@@ -80,7 +80,7 @@ function main() {
   shoot(chrome, url, join(slugDir, 'desktop.png'), 1440, 3600);
   shoot(chrome, url, join(slugDir, 'mobile.png'), 390, 6000);
   console.log(`[capture] wrote desktop.png + mobile.png -> ${slugDir}`);
-  console.log(`[capture] next: npm run critique -- --slug ${args.slug}` + (args.board !== 'demo' ? ` --board ${args.board}` : ''));
+  console.log(`[capture] next: node src/critique.mjs --slug ${args.slug}` + (args.board !== 'demo' ? ` --board ${args.board}` : ''));
 }
 
 main();

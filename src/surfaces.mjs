@@ -233,7 +233,7 @@ function blockMessage(surface, missing) {
     '',
     'Put the answers in a JSON file and pass it:',
     '',
-    `  npm run generate -- --kind ${surface.id} --context ./context.json`,
+    `  node src/generate.mjs --kind ${surface.id} --context ./context.json`,
     '',
     'Shape:',
     '',

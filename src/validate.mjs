@@ -44,7 +44,7 @@
 // spread is 0 drops out of that ruler's distance with a printed notice,
 // never a constant d=1.00 (the Phase 1 saturation pathology).
 //
-// Usage: npm run validate
+// Usage: node src/validate.mjs
 // Output: human report to stdout + machine report to
 // boards/validation-t1/report.json. Exits nonzero when a build gate fails
 // (the build is not done), which still carries zero evidential weight.
@@ -487,8 +487,8 @@ export function loadClassManifests(spec) {
       throw new Error(
         `No manifest for class "${cid}" at ${path}. Each class dir is a normal mini-board: ` +
           `render its exemplars into ${cls.exemplarDir}/ and run the pipeline first ` +
-          `(npm run import -- --board ${boardName}; npm run measure -- --board ${boardName}; ` +
-          `npm run tag -- --board ${boardName}).`,
+          `(node src/import.mjs --board ${boardName}; node src/measure.mjs --board ${boardName}; ` +
+          `node src/tag.mjs --board ${boardName}).`,
       );
     }
     manifests[cid] = manifest;
