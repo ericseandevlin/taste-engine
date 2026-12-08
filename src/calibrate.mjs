@@ -25,7 +25,7 @@
 // Flip counting and the prune derivation operate on the majority-level pass
 // results exactly as they do on single-pass results.
 //
-// Usage: npm run calibrate [-- --board-root boards/validation-t1 --votes 3]
+// Usage: node src/calibrate.mjs [--board-root boards/validation-t1 --votes 3]
 
 import { runMain } from './run.mjs';
 import { writeFileSync } from 'fs';
@@ -162,7 +162,7 @@ async function main() {
     if (!manifest?.items?.length) {
       throw new Error(
         `No manifest for class "${cid}" at ${dirRel}/manifest.json. Render its exemplars and run ` +
-          `import/measure/tag (npm run import -- --board ${boardName}, etc.) before calibrating.`,
+          `import/measure/tag (node src/import.mjs --board ${boardName}, etc.) before calibrating.`,
       );
     }
     const clsBoard = getBoard(boardName);
