@@ -149,3 +149,17 @@ test('there is always at least one simple surface to redirect someone toward', (
   assert.ok(simpleSurfaceIds().length >= 3);
   assert.ok(simpleSurfaceIds().includes('poster'));
 });
+
+test('a blocked surface points at a command that exists', async () => {
+  // The gate tells the person what to run next. That file has to be real,
+  // and the hint must not name an npm script the package does not define.
+  const { existsSync, readFileSync } = await import('node:fs');
+  const message = gateSurface('homepage').message;
+  const match = message.match(/^\s*node (\S+\.mjs) --kind homepage --context/m);
+  assert.ok(match, 'the hint names a node command');
+  assert.ok(existsSync(new URL(`../${match[1]}`, import.meta.url)));
+  const scripts = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts;
+  for (const [, name] of message.matchAll(/npm run ([\w:-]+)/g)) {
+    assert.ok(scripts[name], `npm run ${name} is not a script in package.json`);
+  }
+});
