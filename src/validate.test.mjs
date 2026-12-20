@@ -529,5 +529,5 @@ test('dropTagsRow: tags-ablated scoring removes exactly the tags row', () => {
 test('loadClassManifests: a class dir with no manifest fails with a clear message', () => {
   const spec = { classes: { ghost: { exemplarDir: 'boards/validation-t1/ghost-class-that-does-not-exist' } } };
   assert.throws(() => loadClassManifests(spec), /No manifest for class "ghost"/);
-  assert.throws(() => loadClassManifests(spec), /npm run import/);
+  assert.throws(() => loadClassManifests(spec), /node src\/import\.mjs/);
 });
