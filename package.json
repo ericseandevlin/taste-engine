@@ -1,6 +1,6 @@
 {
   "name": "taste-engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Drop in a folder of reference images. Get a rule sheet you can edit, and a poster that obeys it.",
   "type": "module",
   "license": "MIT",

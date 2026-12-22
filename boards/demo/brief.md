@@ -134,16 +134,12 @@ A writing-forward or studio journal site where cream and blush grounds carry lit
 
 **Don't**
 
-- Serif editorial typefaces
-- Warm or emotive color palettes
-- Photography as atmosphere
 - Organic or irregular shapes
 - Expressive motion or easing
 - High-density decorative elements
 - Cold white or dark backgrounds
 - High-chroma neon accents
 - Dense information grids
-- Hard geometric shapes
 - Bold sans-serif display type
 - Fast or bouncy motion
 

@@ -2,6 +2,8 @@
 
 Drop in a folder of reference images. Get a rule sheet you can edit, and a poster that obeys it.
 
+> **Status: finished at 0.1.** This is a complete small tool, not a project in active development. It works as described here, and issues and pull requests may not get an answer. The author's work on teaching AI a person's taste continues in [TasteKey](https://tastekey.ai/).
+
 Most "AI taste" tools read colors and spacing off a design and hand them back. Taste Engine reads a board of references and writes down what the board does and what it refuses to do: a short list of Do rules and Don't rules, each traced to the images it came from. Then it makes a poster from those rules, checks the poster against them, and repairs what broke. The rules live in a JSON file you can read, diff and argue with.
 
 ## Quickstart
@@ -68,6 +70,8 @@ A step whose output exists is skipped. A second run costs one new poster. `--for
 - Change `rule` and set `status` to `"edited"` to reword it.
 - Set `status` to `"locked"` to keep it as it is through later runs.
 - Set `status` to `"rejected"` to stop the engine from using it.
+
+A mode blends two or more lanes, and lanes can disagree: one lane's Do can be another lane's Don't. To set a rule aside for one mode only, list its id in that mode's `drop` array in `brief.json`. The rule still applies to every other mode, and re-runs keep the list. The demo board's Warm Meta Editorial mode drops four rules this way.
 
 Then run `npm run poster -- --board myboard`. The next poster is made from your version. A later `npm run taste` keeps every rule you touched.
 
