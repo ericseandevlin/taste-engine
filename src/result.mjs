@@ -37,6 +37,14 @@ ul{margin:0;padding-left:18px}li{margin:2px 0}.cols b{display:block;font-size:12
 .checks li{list-style:none;margin:6px 0}.checks{padding:0}code{font:13px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);padding:1px 5px}
 `;
 
+// Pure: the check statements for the rules a mode drops. A poster made before
+// the drop was checked against them; the page shows those checks as set aside.
+export function droppedClaims(brief, modeId) {
+  const mode = brief.modes.find((m) => m.id === modeId);
+  const ids = new Set(mode?.drop || []);
+  return new Set(brief.rules.filter((r) => ids.has(r.id)).map((r) => `The poster does not use this: ${String(r.rule).replace(/\.$/, '')}.`));
+}
+
 // Pure: the whole page from loaded data. Image paths are relative to the board folder.
 export function renderResult({ board, manifest, brief, posters }) {
   const refs = manifest.items.map((it) => `<img src="${esc(it.file)}" alt="${esc(it.title || it.file)}" loading="lazy">`).join('');
@@ -54,7 +62,10 @@ export function renderResult({ board, manifest, brief, posters }) {
           ? `<div class="rounds">${p.rounds.map((r) => `<a href="posters/${esc(p.slug)}/${esc(r.file)}" title="Round ${r.round}: ${r.passed}/${r.total}"><img src="posters/${esc(p.slug)}/${esc(r.file)}" alt="Round ${r.round}"></a>`).join('')}</div>`
           : '';
         const trail = p.rounds.map((r) => (r.checked ? `round ${r.round}: ${r.passed}/${r.total}` : `round ${r.round}: not checked`)).join(' &rarr; ');
-        const checks = best.results.map((c) => `<li><span class="v ${c.pass ? 'pass' : 'fail'}">${c.pass ? 'PASS' : 'FAIL'}</span> ${esc(c.rule.replace(/^The poster does not use this: /, 'No: '))}<br><span class="mute">${esc(c.reason)}</span></li>`).join('');
+        const setAside = droppedClaims(brief, p.mode);
+        const checks = best.results.map((c) => (setAside.has(c.rule)
+          ? `<li class="mute"><span class="v">SET ASIDE</span> ${esc(c.rule.replace(/^The poster does not use this: /, 'No: '))}<br>This mode now drops the rule: it contradicts another lane in the mode.</li>`
+          : `<li><span class="v ${c.pass ? 'pass' : 'fail'}">${c.pass ? 'PASS' : 'FAIL'}</span> ${esc(c.rule.replace(/^The poster does not use this: /, 'No: '))}<br><span class="mute">${esc(c.reason)}</span></li>`)).join('');
         return `<div class="poster"><div><a href="posters/${esc(p.slug)}/${esc(best.file)}"><img src="posters/${esc(p.slug)}/${esc(best.file)}" alt="${esc(p.copy.join(', '))}"></a>${thumbs}</div>
 <div><h3>${esc(p.modeName)}</h3><p class="mute">${esc(p.copy.join(' | '))}<br>${trail}</p><ul class="checks">${checks}</ul></div></div>`;
       }).join('\n')
