@@ -128,6 +128,12 @@
         "#ffffff",
         "#ffcccc",
         "#333333"
+      ],
+      "drop": [
+        "mono-meta.dont.serif-editorial-typefaces",
+        "mono-meta.dont.warm-or-emotive-color-palettes",
+        "mono-meta.dont.photography-as-atmosphere",
+        "warm-editorial.dont.hard-geometric-shapes"
       ]
     }
   ],

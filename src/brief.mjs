@@ -7,9 +7,12 @@
 //
 //   brief.json   canonical. Edit a rule's text, or set its status:
 //                "locked" (keep through re-runs) or "rejected" (never use).
+//                A mode can also list rule ids in "drop": rules from one of
+//                its lanes that contradict another of its lanes. They stay in
+//                force for every other mode.
 //   brief.md     the readable render. Regenerated; do not edit.
 //
-// Re-running keeps every rule you edited, locked or rejected.
+// Re-running keeps every rule you edited, locked or rejected, and every mode's drop list.
 //
 // Usage: node src/brief.mjs [--board demo]
 
@@ -56,12 +59,14 @@ export function composeBrief({ boardName, manifest, channels, directions, prior 
       push({ id: `${ch.id}.dont.${slug(text).slice(0, 40)}`, lane: ch.id, kind: 'dont', rule: stripEmDash(text), evidence, status: 'extracted' });
     }
   }
+  const priorDrops = new Map((prior?.modes || []).filter((m) => m.drop?.length).map((m) => [m.id, m.drop]));
   const modes = Object.entries(directions || {}).map(([id, d]) => ({
     id,
     name: d.name || id,
     summary: stripEmDash(d.brief || ''),
     lanes: d.channels || [],
     palette: String(d.palette || '').split(',').map((s) => s.trim()).filter(Boolean),
+    ...(priorDrops.has(id) ? { drop: priorDrops.get(id) } : {}),
   }));
   return {
     board: boardName,
@@ -73,11 +78,14 @@ export function composeBrief({ boardName, manifest, channels, directions, prior 
   };
 }
 
-// Pure: the rules one mode generates from. Rejected rules never apply.
+// Pure: the rules one mode generates from. Rejected rules never apply, and
+// neither do the rules this mode drops. A mode blends lanes, and two lanes can
+// disagree: one lane's Do can be another lane's Don't.
 export function rulesForMode(brief, modeId) {
   const mode = brief.modes.find((m) => m.id === modeId) || brief.modes[0];
   if (!mode) throw new Error('The brief has no modes. Run the directions stage first.');
-  const live = brief.rules.filter((r) => r.status !== 'rejected' && mode.lanes.includes(r.lane));
+  const dropped = new Set(mode.drop || []);
+  const live = brief.rules.filter((r) => r.status !== 'rejected' && !dropped.has(r.id) && mode.lanes.includes(r.lane));
   return { mode, dos: live.filter((r) => r.kind === 'do'), donts: live.filter((r) => r.kind === 'dont') };
 }
 

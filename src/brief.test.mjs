@@ -35,6 +35,23 @@ test('rulesForMode gives only the mode lanes and drops rejected rules', () => {
   assert.equal(donts.length, 0);
 });
 
+test('rulesForMode skips the rules a mode drops, and only for that mode', () => {
+  const b = composeBrief({ boardName: 'b', manifest, channels, directions: {
+    blend: { name: 'Blend', brief: '', palette: '', channels: ['grid', 'pop'] },
+    pop: { name: 'Pop', brief: '', palette: '', channels: ['pop'] },
+  } });
+  b.modes.find((m) => m.id === 'blend').drop = ['pop.dont.gradients'];
+  assert.deepEqual(rulesForMode(b, 'blend').donts.map((r) => r.id), ['grid.dont.drop-shadows']);
+  assert.deepEqual(rulesForMode(b, 'pop').donts.map((r) => r.id), ['pop.dont.gradients']);
+});
+
+test('a re-run keeps each mode\'s drop list', () => {
+  const first = make();
+  first.modes[0].drop = ['grid.dont.drop-shadows'];
+  assert.deepEqual(make(first).modes[0].drop, ['grid.dont.drop-shadows']);
+  assert.equal(make().modes[0].drop, undefined);
+});
+
 test('a re-run keeps edited, locked and rejected rules and refreshes the rest', () => {
   const first = make();
   first.rules[0].rule = 'My wording';
